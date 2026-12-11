@@ -1,0 +1,17 @@
+{
+  "name": "AI 求职学习工作台",
+  "short_name": "AI求职学伴",
+  "description": "2027秋招大模型应用/Agent/RAG 知识库、力扣100、思维导图与碎片刷卡",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7FBF9",
+  "theme_color": "#4CAF73",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
