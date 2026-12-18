@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4CAF73" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AI求职学伴" />
+  <title>AI 求职学习工作台 · 系统学习与面试备考</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./plan30.css?v=25" />
+  <link rel="stylesheet" href="./styles.css?v=25" />
+  <link rel="stylesheet" href="./reader.css?v=25" />
+  <link rel="stylesheet" href="./vendor/study/render.css?v=25">
+  <link rel="stylesheet" href="./vendor/study/editor.css?v=25">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Left Sidebar (Linear/Feishu 5-Group Collapsible Navigation) -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="brand">
+        <div class="brand-logo" title="AI 求职学伴">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">AI 求职学伴</div>
+          <div class="brand-sub" id="brand-mode-sub">系统学习工作台</div>
+        </div>
+        <button class="sidebar-collapse-btn" id="btn-sidebar-collapse" title="收起侧边栏" aria-label="收起或展开侧边栏">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="side-nav" aria-label="主导航">
+        <div class="side-group-title">核心学习</div>
+        <button class="nav-btn active" data-view="today" data-plan-mode="today" title="学习首页：今日任务与进度">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span class="nav-label">学习首页</span>
+          <span class="badge" id="side-plan-badge" title="30 天计划已完成模块数">0/151</span>
+        </button>
+        <button class="nav-btn" data-view="today" data-plan-mode="all" title="30天计划：按阶段与优先级浏览">
+          <svg class="nav-svg" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="4"/><path d="M8 2.5v4M16 2.5v4M8.5 13l2.2 2.2 4.8-4.8"/></svg>
+          <span class="nav-label">30天计划</span>
+        </button>
+        <button class="nav-btn" data-view="kb" title="知识库：按模块系统阅读文档">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="nav-label">知识库</span>
+          <span class="badge muted" id="side-kb-badge" title="知识库文档总数">0</span>
+        </button>
+        <button class="nav-btn" data-view="notes" title="我的笔记：个人笔记与划词批注">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="nav-label">我的笔记</span>
+          <span class="badge muted" id="side-notes-badge" title="个人笔记与批注数">0</span>
+        </button>
+
+        <div class="side-group-title">工程实践</div>
+        <button class="nav-btn" data-view="projects" title="项目实战：8 个递进 AI 工程项目">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span class="nav-label">项目实战</span>
+          <span class="badge green" id="side-proj-badge" title="8 个递进实战项目">8</span>
+        </button>
+
+        <div class="side-group-title">刷题与复习</div>
+        <button class="nav-btn" data-view="leetcode" title="力扣100：独立算法专项训练">
+          <svg class="nav-svg" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span class="nav-label">力扣100</span>
+          <span class="badge green" id="side-lc-badge" title="力扣 Hot 100 已掌握题数">0/100</span>
+        </button>
+        <button class="nav-btn" data-view="quiz" title="面试刷题：学习/背诵/模拟/错题四模式">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="nav-label">面试刷题</span>
+          <span class="badge amber" id="side-quiz-badge" title="面试题已掌握 / 总数">0</span>
+        </button>
+        <button class="nav-btn" data-view="cards" data-cards-due="1" title="复习巩固：艾宾浩斯动态间隔复习">
+          <svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="nav-label">复习巩固</span>
+          <span class="badge muted" id="side-due-badge" title="今日待复习卡片数">0</span>
+        </button>
+        <button class="nav-btn" data-view="learning" data-academy-nav="weak" title="薄弱与错题：高频错题与薄弱知识归纳">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="nav-label">薄弱与错题</span>
+        </button>
+
+        <div class="side-group-title">求职准备</div>
+        <button class="nav-btn" data-view="mock" title="模拟面试：限时口述、追问与复盘打分">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span class="nav-label">模拟面试</span>
+        </button>
+
+        <div class="side-group-title">工具</div>
+        <button class="nav-btn" id="btn-open-cmdk" title="全局搜索文档、知识点、项目与面试题 (⌘K)">
+          <svg class="nav-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="nav-label">全局搜索</span>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button class="nav-btn" id="btn-side-mindmap" data-view="mindmap" title="思维导图：知识体系与文档结构可视化">
+          <svg class="nav-svg" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11l7-3.8M8.5 13l7 3.8"/></svg>
+          <span class="nav-label">思维导图</span>
+        </button>
+        <button class="nav-btn" id="btn-open-sync" title="设置与同步：本地存储、跨设备备份与导出">
+          <svg class="nav-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <span class="nav-label">设置与同步</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="primary-btn full side-new-note-btn" id="btn-side-new-note" title="新建一篇 Markdown 个人学习笔记">
+          <svg class="btn-svg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="nav-label">新建笔记</span>
+        </button>
+        <div class="footer-mini-row">
+          <button class="ghost-btn" id="btn-open-qr" title="生成局域网/Tailscale 二维码，手机扫码访问">扫码</button>
+          <button class="ghost-btn" id="btn-toggle-theme" title="切换浅色护眼主题皮肤">皮肤</button>
+        </div>
+        <div class="side-sync-time" id="side-sync-time" title="当前进度保存状态">本地存储就绪</div>
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <div class="main-wrap">
+      <!-- Mobile Sticky Top Bar -->
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <span class="brand-logo sm">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/>
+            </svg>
+          </span>
+          <span class="mobile-title" id="mobile-header-title">每日任务</span>
+        </div>
+        <div class="mobile-actions">
+          <button class="icon-btn" id="btn-mobile-mindmap" title="思维导图">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11l7-3.8M8.5 13l7 3.8"/></svg>
+          </button>
+          <button class="icon-btn warm" id="btn-mobile-new-note" title="记新笔记">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-mobile-sync" title="同步与备份">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-mobile-theme" title="切换皮肤">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Views -->
+      <main class="content" id="main-content">
+        <section class="view active" id="view-today"></section>
+        <section class="view" id="view-leetcode"></section>
+        <section class="view" id="view-quiz"></section>
+        <section class="view" id="view-cards"></section>
+        <section class="view" id="view-kb"></section>
+        <section class="view" id="view-notes"></section>
+        <section class="view" id="view-projects"></section>
+        <section class="view" id="view-mock"></section>
+        <section class="view" id="view-mindmap"></section>
+        <section class="view" id="view-learning"></section>
+      </main>
+    </div>
+
+    <!-- Mobile Floating Frosted Pill Bottom Nav (Exact 5 Clean Tabs) -->
+    <div class="bottom-nav-wrap">
+      <nav class="bottom-nav" aria-label="移动端底部导航">
+        <button class="tab-btn active" data-view="today" title="学习首页与 30 天计划">
+          <svg class="tab-svg" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="4"/><path d="M8.5 13l2.2 2.2 4.8-4.8"/></svg>
+          <span class="tab-label">计划</span>
+        </button>
+        <button class="tab-btn" data-view="kb" title="系统知识库">
+          <svg class="tab-svg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="tab-label">知识库</span>
+        </button>
+        <button class="tab-btn" data-view="leetcode" title="力扣 Hot 100">
+          <svg class="tab-svg" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span class="tab-label">力扣</span>
+        </button>
+        <button class="tab-btn" data-view="quiz" title="面试题库刷题">
+          <svg class="tab-svg" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="tab-label">刷题</span>
+        </button>
+        <button class="tab-btn" data-view="cards" data-cards-due="1" title="复习巩固与到期闪卡">
+          <svg class="tab-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="tab-label">复习</span>
+          <span class="tab-dot" id="tab-due-dot"></span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Modal: Create New Note -->
+  <div class="modal-backdrop" id="modal-new-note">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>新建学习笔记</h3>
+        <button class="icon-btn close-modal" data-close="modal-new-note">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">保存到哪个知识板块</label>
+        <select class="input" id="nn-section"></select>
+        <label class="field-label">笔记标题</label>
+        <input class="input" id="nn-title" placeholder="例如：LangGraph Checkpointer 笔记" />
+        <div class="modal-actions">
+          <button class="ghost-btn close-modal" data-close="modal-new-note">取消</button>
+          <button class="primary-btn" id="btn-create-note-submit">创建并打开笔记</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Mobile QR Access -->
+  <div class="modal-backdrop" id="modal-qr">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>手机扫码访问</h3>
+        <button class="icon-btn close-modal" data-close="modal-qr">✕</button>
+      </div>
+      <div class="modal-body" id="qr-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Sync & Backup -->
+  <div class="modal-backdrop" id="modal-sync">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>学习进度与笔记跨端同步</h3>
+        <button class="icon-btn close-modal" data-close="modal-sync">✕</button>
+      </div>
+      <div class="modal-body" id="sync-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Interview Question (Shared by 做题 & 刷卡) -->
+  <div class="modal-backdrop" id="modal-add-card">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>录入新面试题（自动同步到做题页与闪卡）</h3>
+        <button class="icon-btn close-modal" data-close="modal-add-card">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label">所属主分类</label>
+            <select class="input" id="fc-cat-input">
+              <option value="AI核心">AI核心（Agent / RAG / LLM）</option>
+              <option value="后端与数据库">后端与数据库（MySQL / Redis / 系统设计）</option>
+              <option value="计网OS与Python">计网OS与Python</option>
+              <option value="HR面">HR面（仅本地可见）</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">细分主题（选填）</label>
+            <input class="input" id="fc-sub-input" placeholder="如：Agent / MCP / MySQL" />
+          </div>
+        </div>
+
+        <label class="quiz-exp-check-row">
+          <input type="checkbox" id="fc-exp-check" />
+          <span><strong>🔥 标记为面经来源（划重点）</strong></span>
+        </label>
+        <div id="fc-exp-tag-wrap" style="display:none;margin-top:6px;">
+          <input class="input" id="fc-exp-tag-input" placeholder="来源标签，例如：面经·字节一面 / 面经·腾讯 / 面经·美团" />
+        </div>
+
+        <label class="field-label">面试题目</label>
+        <textarea class="textarea" id="fc-front-input" rows="2" placeholder="输入面试官问的问题..."></textarea>
+        <label class="field-label">参考答案（支持 Markdown 排版）</label>
+        <textarea class="textarea" id="fc-answer-input" rows="5" placeholder="输入结构化高分回答、踩坑细节或追问..."></textarea>
+        <label class="field-label">一句话大白话 / 速记口诀（选填）</label>
+        <input class="input" id="fc-plain-input" placeholder="用一句通俗的话帮自己快速想起答案..." />
+        <div class="modal-actions">
+          <button class="ghost-btn close-modal" data-close="modal-add-card">取消</button>
+          <button class="primary-btn" id="btn-save-card">保存到题库与闪卡</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Theme Switcher -->
+  <div class="modal-backdrop" id="modal-theme">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-head">
+        <h3>切换浅色主题皮肤</h3>
+        <button class="icon-btn close-modal" data-close="modal-theme">✕</button>
+      </div>
+      <div class="modal-body" id="theme-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Diagram & Image Lightbox -->
+  <div class="modal-backdrop" id="modal-diagram-zoom">
+    <div class="modal-card diagram-zoom-modal">
+      <div class="modal-head">
+        <h3 id="diagram-zoom-title">原理图解放大查看</h3>
+        <button class="icon-btn close-modal" data-close="modal-diagram-zoom">✕</button>
+      </div>
+      <div class="diagram-zoom-stage" id="diagram-zoom-stage"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Command+K Global Search -->
+  <div class="modal-backdrop" id="modal-cmdk">
+    <div class="modal-card" style="max-width:640px;">
+      <div class="modal-head">
+        <h3>全局搜索（⌘K / Ctrl+K）</h3>
+        <button class="icon-btn close-modal" data-close="modal-cmdk">✕</button>
+      </div>
+      <div class="modal-body">
+        <input class="input" id="cmdk-input" placeholder="输入关键词搜索：知识库文档、30 天知识点、500 道面试题、力扣 100..." autocomplete="off" />
+        <div class="cmdk-results" id="cmdk-results" style="margin-top:10px;max-height:52vh;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <main id="document-page" hidden></main>
+  <div class="toast" id="toast"></div>
+
+  <script src="./vendor/marked.min.js"></script>
+  <script src="./vendor/mermaid.min.js"></script>
+  <script src="./vendor/qrcode.min.js"></script>
+  <script src="./mindmap.js?v=25"></script>
+  <script src="./learning.js?v=25"></script>
+  <script src="./plan30.js?v=25"></script>
+  <script src="./vendor/study/render.js?v=25"></script>
+  <script src="./study-files.js?v=25"></script>
+  <script src="./reader.js?v=25"></script>
+  <script src="./app.js?v=25"></script>
+</body>
+</html>
